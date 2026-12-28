@@ -1,1 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المؤسسة الاستباقية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#0d9488'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
 
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-primary">المؤسسة الاستباقية</span>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="text-gray-600 hover:text-primary relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        <span class="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white"></span>
+                    </button>
+                    <div class="flex items-center space-x-3 space-x-reverse border-r pr-4">
+                        <div class="text-left">
+                            <p class="text-sm font-semibold text-gray-900">عبدالله سعيد</p>
+                            <p class="text-xs text-gray-500">مواطن</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-primary to-blue-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl">
+            <div class="max-w-3xl">
+                <h1 class="text-3xl sm:text-5xl font-bold mb-4 leading-tight">وداعاً للطوابير والانتظار.. مرحباً بالخدمات الاستباقية</h1>
+                <p class="text-lg sm:text-xl text-blue-100 mb-8">منصة ذكية تتابع مواعيد صلاحية وثائقك الرسمية وتنبهك قبل انتهائها بخطوات بسيطة.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#dashboard" class="bg-secondary text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:bg-teal-700 transition">استعراض الوثائق</a>
+                    <a href="#appointments" class="bg-white/10 text-white border border-white/20 px-6 py-3 rounded-xl font-semibold hover:bg-white/20 transition">حجز المواعيد</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Urgent Alert Banner -->
+        <section id="alert-section" class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-r-lg shadow">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <svg class="w-6 h-6 text-amber-600 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <div>
+                        <p class="text-sm font-semibold text-amber-900">تنبيه عاجل</p>
+                        <p class="text-sm text-amber-700">أوشكت صلاحية الهوية الوطنية على الانتهاء. يتبقى 15 يوماً.</p>
+                    </div>
+                </div>
+                <button onclick="openRenewalModal(' الهوية الوطنية ')" class="text-sm bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition font-medium">تجديد الآن</button>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 class="text-2xl font-bold text-gray-900">لوحة التحكم ومتابعة الوثائق</h2>
+                
+                <!-- Filter Tabs -->
+                <div class="flex bg-white rounded-xl p-1 shadow-sm border">
+                    <button onclick="filterDocuments('all')" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-800">الكل</button>
+                    <button onclick="filterDocuments('expiring')" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900">تقترب من الانتهاء</button>
+                    <button onclick="filterDocuments('valid')" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900">سارية</button>
+                </div>
+            </div>
+
+            <!-- Documents Grid -->
+            <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Document Cards will be rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Transaction Tracker Section -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">تتبع المعاملات</h2>
+                    <p class="text-sm text-gray-500">حالة طلب التجديد الحالي</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
+                    <span>1. التحقق</span>
+                    <span>2. الدفع</span>
+                    <span>3. حجز الموعد</span>
+                    <span>4. الإصدار</span>
+                </div>
+                <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-secondary h-full transition-all duration-500" style="width: 50%;"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-4">
+                <span id="tracker-status" class="bg-teal-50 text-teal-700 px-4 py-2 rounded-xl text-sm font-medium">المرحلة الحالية: الدفع الذكي</span>
+            </div>
+        </section>
+
+        <!-- Appointment Booking Section -->
+        <section id="appointments" class="bg-white rounded-2xl p-6 shadow-sm border space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">حجز وإدارة المواعيد</h2>
+                <p class="text-sm text-gray-500">اختر الخدمة والوقت المناسب لزيارة المقر</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">نوع الخدمة</label>
+                    <select id="appointment-type" class="w-full border-gray-300 rounded-xl px-4 py-3 border focus:ring-primary focus:border-primary">
+                        <option>استلام وثيقة جديدة</option>
+                        <option>البصمة الحيوية</option>
+                        <option>فحص فني</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">التاريخ</label>
+                    <input id="appointment-date" type="date" class="w-full border-gray-300 rounded-xl px-4 py-3 border focus:ring-primary focus:border-primary">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="bookAppointment()" class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-blue-900 transition">تأكيد الحجز</button>
+                </div>
+            </div>
+
+            <div class="border-t pt-6 mt-6">
+                <h3 class="text-lg font-semibold mb-4">مواعيدي القادمة</h3>
+                <div id="appointments-list" class="space-y-3">
+                    <p class="text-sm text-gray-500">لا توجد مواعيد قادمة حتى الآن.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Renewal -->
+    <div id="renewal-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4">
+            <h3 id="modal-title" class="text-xl font-bold">تجديد الوثيقة</h3>
+            <p id="modal-desc" class="text-sm text-gray-600">سيتم البدء بإجراءات التجديد تلقائياً.</p>
+            <div class="flex justify-end space-x-3 space-x-reverse pt-4 border-t">
+                <button onclick="closeRenewalModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800">إلغاء</button>
+                <button onclick="confirmRenewal()" class="bg-primary text-white px-6 py-2 rounded-xl">تأكيد الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-lg translate-y-20 transition-transform duration-300 hidden">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
