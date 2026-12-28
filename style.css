@@ -1,1 +1,74 @@
+/* استيراد خط Cairo */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
 
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+}
+
+/* تحسينات عامة للتصميم */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تنسيق تنقل الأزرار العلوية */
+.filter-btn {
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: #1e3a8a;
+    color: white;
+}
+
+/* تأثيرات الظل للبطاقات */
+.shadow-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* تحسين استجابة شريط التقدم */
+#progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+
+/* تنسيق النافذة المنبثقة */
+#renewal-modal.flex {
+    display: flex;
+}
+
+#renewal-modal.hidden {
+    display: none;
+}
+
+/* حركات التنبيه */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#toast.show {
+    animation: slideUp 0.3s forwards;
+    display: block;
+}
+
+/* تنسيق عام للحقول */
+input, select, textarea {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تحسين التمرير للشاشات الصغيرة */
+@media (max-width: 640px) {
+    .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
